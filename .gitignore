@@ -5,6 +5,7 @@ __pycache__/
 htmlcov/
 .env
 test.db*
+local_*.db*
 storage/
 frontend/node_modules/
 frontend/dist/

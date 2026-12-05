@@ -1,6 +1,10 @@
+# pyrefly: ignore[missing-import]
 from fastapi import APIRouter, Depends
+# pyrefly: ignore[missing-import]
 from sqlalchemy.orm import Session
+# pyrefly: ignore[missing-import]
 from sqlalchemy import text
+# pyrefly: ignore[missing-import]
 import redis
 
 from app.database import get_db
@@ -32,7 +36,7 @@ def health_check(db: Session = Depends(get_db)):
 
     # Redis
     try:
-        r = redis.Redis.from_url(settings.redis_url)
+        r = redis.Redis.from_url(settings.redis_url, socket_connect_timeout=1.0)
         r.ping()
         services["redis"] = {"status": "healthy"}
     except Exception as exc:

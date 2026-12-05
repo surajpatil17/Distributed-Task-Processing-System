@@ -1,8 +1,8 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, func
-from sqlalchemy.dialects.postgresql import JSON, UUID
+# pyrefly: ignore[missing-import]
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, JSON, String, Uuid, func
 
 from app.database import Base
 
@@ -11,10 +11,9 @@ class ScheduledJob(Base):
     __tablename__ = "scheduled_jobs"
 
     id = Column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
-        server_default=func.gen_random_uuid(),
     )
     name = Column(String(255), nullable=False, index=True)
     task_type = Column(String(50), nullable=False)
@@ -26,7 +25,7 @@ class ScheduledJob(Base):
     next_run_at = Column(DateTime, nullable=False, index=True)
     run_count = Column(Integer, nullable=False, default=0)
     user_id = Column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True,
     )

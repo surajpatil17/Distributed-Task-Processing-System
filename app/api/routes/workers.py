@@ -1,7 +1,10 @@
 from typing import Optional
 
+# pyrefly: ignore[missing-import]
 import redis
+# pyrefly: ignore[missing-import]
 from fastapi import APIRouter, Depends
+# pyrefly: ignore[missing-import]
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -38,7 +41,7 @@ def get_queue_lengths(
     current_user: Optional[User] = Depends(get_current_user_optional),
 ):
     settings = get_settings()
-    r = redis.Redis.from_url(settings.redis_url)
+    r = redis.Redis.from_url(settings.redis_url, socket_connect_timeout=1.0)
 
     queues = {}
     for name in QUEUE_NAMES:

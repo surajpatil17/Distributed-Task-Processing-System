@@ -1,7 +1,8 @@
 import uuid
 
-from sqlalchemy import Column, DateTime, ForeignKey, String, Text, func
-from sqlalchemy.dialects.postgresql import JSON, UUID
+# pyrefly: ignore[missing-import]
+from sqlalchemy import Column, DateTime, ForeignKey, JSON, String, Text, Uuid, func
+# pyrefly: ignore[missing-import]
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -11,13 +12,12 @@ class TaskLog(Base):
     __tablename__ = "task_logs"
 
     id = Column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
-        server_default=func.gen_random_uuid(),
     )
     task_id = Column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         ForeignKey("tasks.id", ondelete="CASCADE"),
         nullable=False,
         index=True,

@@ -1,8 +1,9 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, func
-from sqlalchemy.dialects.postgresql import JSON, UUID
+# pyrefly: ignore[missing-import]
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, JSON, String, Text, Uuid, func
+# pyrefly: ignore[missing-import]
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -12,10 +13,9 @@ class Task(Base):
     __tablename__ = "tasks"
 
     id = Column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
-        server_default=func.gen_random_uuid(),
     )
     name = Column(String(255), nullable=False, index=True)
     task_type = Column(String(50), nullable=False, index=True)
@@ -24,7 +24,7 @@ class Task(Base):
 
     # Ownership (nullable so anonymous API submission works when auth is optional)
     user_id = Column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
